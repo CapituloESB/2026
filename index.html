@@ -98,6 +98,20 @@ h3{font-family:var(--f-display)}
 .now{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--live);box-shadow:0 2px 10px rgba(10,107,110,.06)}
 .now .tag{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--live);text-transform:uppercase;letter-spacing:.06em}
 .now h3{font-size:21px;line-height:1.2;margin:0;text-wrap:balance}
+.thanks{border-top-color:var(--brand)}
+.thanks .tag{color:var(--brand)}
+.thanks-foto{display:block;border-radius:10px;overflow:hidden;line-height:0}
+.thanks-foto img{display:block;width:100%;height:auto;transition:opacity .15s}
+.thanks-foto:hover img{opacity:.92}
+.thanks-btn{justify-content:center;width:100%;box-sizing:border-box;padding:12px 16px;font-size:14px}
+.thanks-links{display:flex;flex-direction:column;gap:8px}
+.thanks-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--tint);border:1px solid var(--soft);color:var(--ink);text-decoration:none;line-height:1.3}
+.thanks-link:hover{border-color:var(--brand)}
+.thanks-link svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--brand-deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thanks-link span{min-width:0;flex:1}
+.thanks-link b{display:block;font-size:14px;color:var(--brand-deep)}
+.thanks-link small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.thanks-link i{flex:none;font-style:normal;color:var(--brand-deep);font-weight:700}
 .next{background:var(--tint);border-radius:var(--r);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .next strong{display:block;font-weight:700;line-height:1.3}
 .next > div{min-width:0}
@@ -360,6 +374,7 @@ function renderDay(day){
 }
 
 /* ---------- Ahora ---------- */
+const ALBUM_COMPARTIDO = "https://photos.app.goo.gl/DgVjQJFHuKrbV2TEA"; /* álbum compartido de Google Fotos */
 function renderNow(){
   if (!live && !state.simulated){
     const first = PROGRAM.jueves.items[0];
@@ -368,10 +383,24 @@ function renderNow(){
           <h3>El congreso empieza el jueves 29 de octubre</h3>
           <p class="sub">Primera actividad: ${esc(first.title)} a las ${first.start}. Durante el congreso, esta pantalla te mostrará en cada momento qué toca y dónde.</p>
           <div class="actions"><button class="btn primary" data-tab="jueves">Ver el programa</button>${first.room?mapBtn(first.room):""}</div></div>`
-      : `<div class="now" style="border-top-color:var(--brand)"><div class="tag" style="color:var(--brand)">Gracias por venir</div>
-          <h3>El XV Congreso ESB ha terminado</h3>
-          <p class="sub">Puedes seguir consultando el programa y las ponencias.</p>
-          <div class="actions"><button class="btn primary" data-tab="jueves">Ver el programa</button><button class="btn" data-tab="buscar">Buscar ponencias</button></div></div>`;
+      : `<div class="now thanks"><div class="tag">Gracias por venir</div>
+          <h3>¡Gracias por formar parte del XV Congreso ESB!</h3>
+          <a class="thanks-foto" href="fotos.html"><img src="fotos-web/DSC_8037.jpg" width="1800" height="1200" alt="Foto de grupo de los asistentes en la entrada de la ETSEIB"></a>
+          <a class="btn primary thanks-btn" href="fotos.html">Ver todas las fotos del congreso</a>
+          <div class="thanks-links">
+            <a class="thanks-link" href="https://lnkd.in/p/ewhA3Q2t" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>
+              <span><b>Vídeo del congreso</b><small>Míralo en nuestra publicación de LinkedIn</small></span>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a class="thanks-link" href="${ALBUM_COMPARTIDO}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 15.5v-7M8.8 11.5L12 8.3l3.2 3.2"/></svg>
+              <span><b>Álbum compartido en Google Fotos</b><small>¿Tienes fotos de otras ponencias o de otros asistentes? Súbelas aquí y descarga las que han compartido los demás.</small></span>
+              <i aria-hidden="true">↗</i>
+            </a>
+          </div>
+          <p class="sub">También puedes seguir consultando el programa y las ponencias.</p>
+          <div class="actions"><button class="btn" data-tab="jueves">Ver el programa</button><button class="btn" data-tab="buscar">Buscar ponencias</button></div></div>`;
     return;
   }
   const {day,min} = state.now;

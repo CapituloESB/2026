@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotos XV Congreso ESB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;500;600;700&display=swap">
+<style>
+/* Mismos colores y tipografías que index.html */
+:root{
+  --bg:#FFFFFF;
+  --tint:#EEF8F8;
+  --line:#DCE7E7;
+  --ink:#0F1A1B;
+  --muted:#5B6B6C;
+  --brand:#0C9A96;
+  --brand-deep:#0A6B6E;
+  --soft:#D9F3F2;
+  --visor-bg:#0B1213;
+  --visor-ink:#FFFFFF;
+  --visor-btn:rgba(255,255,255,.14);
+  --f-display:"Montserrat",system-ui,sans-serif;
+  --f-body:"Mulish",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body.visor-abierto{overflow:hidden}
+a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Cabecera */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--brand)}
+.barra{display:flex;align-items:center;gap:12px;padding-block:10px}
+.barra img{height:38px;width:auto;flex:none}
+.volver{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:var(--brand-deep)}
+.volver:hover{border-color:var(--brand)}
+
+/* Título */
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:20px 16px}
+.intro>div{min-width:0}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(23px,5vw,30px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.todas{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--brand-deep);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.todas:hover{background:var(--brand)}
+.todas small{font-weight:500;font-size:13px;opacity:.85}
+
+/* Cuadrícula */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.celda{display:block;width:100%;padding:0;border:0;background:var(--tint);aspect-ratio:1;overflow:hidden;cursor:pointer;border-radius:4px}
+.celda img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.celda.vertical img{object-position:50% 25%}
+.celda:hover img{transform:scale(1.03)}
+main{padding-bottom:32px}
+
+/* Visor */
+[hidden]{display:none!important}
+.visor{position:fixed;inset:0;z-index:20;background:var(--visor-bg);color:var(--visor-ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.v-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.v-cont{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.v-icono{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--visor-btn);color:var(--visor-ink);cursor:pointer}
+.v-icono:hover{background:rgba(255,255,255,.26)}
+.v-icono svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v-icono:focus-visible,.v-bajar:focus-visible{outline-color:var(--visor-ink)}
+.v-centro{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+.v-centro img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.v-flecha{position:absolute;top:50%;transform:translateY(-50%)}
+.v-prev{left:max(12px,env(safe-area-inset-left,0px))}
+.v-next{right:max(12px,env(safe-area-inset-right,0px))}
+.v-pie{display:flex;justify-content:center;padding:12px 16px}
+.v-bajar{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.v-bajar:hover{background:var(--brand-deep)}
+.v-bajar small{font-weight:500;font-size:13px;opacity:.9}
+.v-bajar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  .v-flecha{width:40px;height:40px;background:rgba(0,0,0,.45)}
+}
+@media (prefers-reduced-motion:reduce){.celda img{transition:none}.celda:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap barra">
+    <img src="logos/congreso.svg" alt="XV Congreso ESB">
+    <a class="volver" href="./">← Volver a la web</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Fotos del congreso</h1>
+      <p class="sub"><span id="n-fotos"></span> fotos · 29–30 oct 2026 · ETSEIB Barcelona. Entra en una para verla grande y descargar el original.</p>
+    </div>
+    <a class="todas" id="todas" href="#">Descargar todas <small>(zip, 1 GB)</small></a>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+  <div class="v-top">
+    <span class="v-cont" id="v-cont" aria-live="polite"></span>
+    <button class="v-icono" id="v-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="v-centro" id="v-centro">
+    <img id="v-img" alt="">
+    <button class="v-icono v-flecha v-prev" id="v-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="v-icono v-flecha v-next" id="v-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="v-pie">
+    <a class="v-bajar" id="v-bajar" href="#"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Descargar original <small id="v-peso"></small></a>
+  </div>
+</div>
+
+<script src="fotos-lista.js"></script>
+<script>
+/* Los originales están en la release "fotos" del repositorio */
+const ORIGINALES = "https://github.com/capituloesb/2026/releases/download/fotos/";
+const ZIP = "fotos-xv-congreso-esb.zip";
+
+const $ = id => document.getElementById(id);
+const mini = n => `fotos-mini/${n}.jpg`;
+const web = n => `fotos-web/${n}.jpg`;
+const hashDe = n => "f" + n.replace("DSC_", "");
+
+$("n-fotos").textContent = FOTOS.length;
+$("todas").href = ORIGINALES + ZIP;
+$("grid").innerHTML = FOTOS.map(([n,w,h],i) =>
+  `<button class="celda${h>w?" vertical":""}" data-i="${i}" aria-label="Ver foto ${i+1} de ${FOTOS.length}"><img src="${mini(n)}" alt="" loading="lazy" decoding="async"></button>`
+).join("");
+
+let actual = -1, peticion = 0;
+let origen = null; /* la miniatura desde la que se abrió; vacío si se entró por un enlace directo a una foto */
+
+function pinta(i){
+  actual = (i + FOTOS.length) % FOTOS.length;
+  const [n,,,mb] = FOTOS[actual];
+  const img = $("v-img"), id = ++peticion;
+  img.src = mini(n);
+  img.alt = `Foto ${actual+1} de ${FOTOS.length} del congreso`;
+  const grande = new Image();
+  grande.onload = () => { if (id === peticion) img.src = grande.src; };
+  grande.src = web(n);
+  [actual+1, actual-1].forEach(k => { new Image().src = web(FOTOS[(k + FOTOS.length) % FOTOS.length][0]); });
+  $("v-cont").textContent = `${actual+1} / ${FOTOS.length}`;
+  $("v-bajar").href = ORIGINALES + n + ".jpg";
+  $("v-peso").textContent = `(${mb} MB)`;
+}
+function abre(i){
+  if ($("visor").hidden){
+    $("visor").hidden = false;
+    document.body.classList.add("visor-abierto");
+    pinta(i);
+    $("v-cerrar").focus();
+    return;
+  }
+  pinta(i);
+}
+function cierra(){
+  if ($("visor").hidden) return;
+  $("visor").hidden = true;
+  document.body.classList.remove("visor-abierto");
+  peticion++;
+  if (origen){ origen.focus(); origen = null; }
+}
+/* El enlace lleva a la foto y el botón Atrás del móvil cierra el visor */
+function ponHash(i){ try { history.replaceState(null, "", "#" + hashDe(FOTOS[i][0])); } catch(e){} }
+function pasa(paso){ pinta(actual + paso); ponHash(actual); }
+function sal(){
+  if (origen) history.back();
+  else { try { history.replaceState(null, "", location.pathname + location.search); } catch(e){} cierra(); }
+}
+function segunHash(){
+  const i = FOTOS.findIndex(f => hashDe(f[0]) === location.hash.slice(1));
+  if (i >= 0) abre(i); else cierra();
+}
+
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".celda");
+  if (!b) return;
+  origen = b;
+  location.hash = hashDe(FOTOS[+b.dataset.i][0]);
+});
+$("v-prev").onclick = () => pasa(-1);
+$("v-next").onclick = () => pasa(1);
+$("v-cerrar").onclick = sal;
+addEventListener("hashchange", segunHash);
+addEventListener("keydown", e => {
+  if ($("visor").hidden) return;
+  if (e.key === "ArrowLeft") pasa(-1);
+  else if (e.key === "ArrowRight") pasa(1);
+  else if (e.key === "Escape") sal();
+});
+
+/* Deslizar con el dedo */
+let x0 = null, y0 = 0;
+$("v-centro").addEventListener("touchstart", e => {
+  if (e.touches.length === 1){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null;
+}, {passive:true});
+$("v-centro").addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+  x0 = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) pasa(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+segunHash();
+</script>
+</body>
+</html>

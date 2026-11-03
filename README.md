@@ -148,3 +148,11 @@ GitHub admite archivos de hasta 100 MB; los abstracts pesan mucho menos.
 
 Al principio de `index.html`, en el bloque `:root`, cada color tiene un comentario que explica dónde se usa.
 Por ejemplo, `--brand` es el turquesa principal.
+
+## Fotos del congreso
+
+- `fotos.html` es la galería. La lista de fotos está en `fotos-lista.js`.
+- `fotos-web/` guarda las versiones ligeras y `fotos-mini/` las miniaturas de la cuadrícula.
+- Los originales no están en la web: están en la release `fotos` del repositorio, junto con `fotos-xv-congreso-esb.zip`. El botón «Descargar original» enlaza a ellos por su nombre, así que no hay que renombrarlos.
+
+**Retirar una foto:** borra su línea de `fotos-lista.js`, sus archivos en `fotos-web/` y `fotos-mini/`, y el original de la release. El zip también la contiene, así que hay que volver a subirlo sin ella.

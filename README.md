@@ -1,3 +1,23 @@
+# Plantilla web para congresos científicos
+
+Desarrollada originalmente para el XV Congreso del Capítulo Español de la
+Sociedad Europea de Biomecánica (ESB), 2026. Pensada para reutilizarse y adaptarse a otros congresos.
+
+## Autoría y licencia
+
+**Autoras:** Aroa Ballesteros-Sopena y Rosa Pàmies-Vilà
+
+Biomechanical Engineering Lab (BIOMEC), Grup de Recerca en Tecnologies de la Salut (TecSalut),
+Institute for Research and Innovation in Health (IRIS), Universitat Politècnica de Catalunya - BarcelonaTech (UPC).
+
+By Universitat Politècnica de Catalunya - BarcelonaTech (UPC), 2026.
+
+- **Código:** licencia [MIT](LICENSE). Puede reutilizarse y adaptarse manteniendo este aviso de autoría.
+- **No incluidos en la licencia:** los logotipos (ESB, UPC, patrocinadores, etc.) y los abstracts,
+  que pertenecen a sus respectivos titulares y autores.
+
+---
+
 # Web del XV Congreso ESB · Barcelona 2026
 
 Guía móvil del congreso: programa, sesiones paralelas, buscador de ponencias y plano con la sala marcada.

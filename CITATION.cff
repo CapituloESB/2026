@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si utilizas o adaptas este software, por favor cítalo así."
+title: "Plantilla web para congresos científicos"
+abstract: "Desarrollada originalmente para el XV Congreso del Capítulo Español de la Sociedad Europea de Biomecánica (ESB), 2026."
+type: software
+version: "1.0"
+authors:
+  - family-names: "Ballesteros-Sopena"
+    given-names: "Aroa"
+    affiliation: "Biomechanical Engineering Lab (BIOMEC), Grup de Recerca en Tecnologies de la Salut (TecSalut), Institute for Research and Innovation in Health (IRIS), Universitat Politècnica de Catalunya - BarcelonaTech (UPC)"
+  - family-names: "Pàmies-Vilà"
+    given-names: "Rosa"
+    affiliation: "Biomechanical Engineering Lab (BIOMEC), Grup de Recerca en Tecnologies de la Salut (TecSalut), Institute for Research and Innovation in Health (IRIS), Universitat Politècnica de Catalunya - BarcelonaTech (UPC)"
+repository-code: "https://github.com/CapituloESB/2026"
+license: MIT
+date-released: "2026-10-29"
